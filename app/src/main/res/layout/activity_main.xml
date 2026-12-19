@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <FrameLayout
+        android:id="@+id/camera_mode"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FF000000"
+        android:visibility="gone">
+
+        <io.github.solutions418.moonphase.CameraLayout
+            android:id="@+id/camera_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextureView
+                android:id="@+id/preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <io.github.solutions418.moonphase.OverlayView
+                android:id="@+id/overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </io.github.solutions418.moonphase.CameraLayout>
+
+        <View
+            android:id="@+id/flash"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0"
+            android:background="#FFFFFFFF" />
+
+        <LinearLayout
+            android:id="@+id/cam_ui"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:background="@drawable/panel"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/cam_moon"
+                    style="@style/InfoText"
+                    android:textColor="@color/moon"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView android:id="@+id/cam_rise_set" style="@style/InfoText" />
+
+                <TextView android:id="@+id/view_heading" style="@style/InfoText" />
+
+                <TextView
+                    android:id="@+id/legend"
+                    style="@style/InfoText"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/legend"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/cam_warning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/warning_bg"
+                android:padding="10dp"
+                android:textColor="#FF000000"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/cam_message_panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:background="@drawable/panel"
+                android:orientation="vertical"
+                android:padding="10dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/cam_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/cam_message_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAllCaps="false" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/nudge_panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:background="@drawable/panel"
+                android:orientation="vertical"
+                android:padding="10dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nudge_hint"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/nudge_values"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/accent"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button android:id="@+id/nudge_reset" style="@style/ActionButton" android:text="@string/reset" />
+                    <Button android:id="@+id/nudge_done" style="@style/ActionButton" android:text="@string/done" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:orientation="horizontal">
+
+                <Button android:id="@+id/back" style="@style/ActionButton" android:text="@string/back" />
+                <Button android:id="@+id/calibrate" style="@style/ActionButton" android:text="@string/calibrate" />
+                <Button android:id="@+id/nudge" style="@style/ActionButton" android:text="@string/nudge" />
+                <Button
+                    android:id="@+id/snapshot"
+                    style="@style/ActionButton"
+                    android:layout_weight="1.4"
+                    android:backgroundTint="@color/accent"
+                    android:text="@string/snapshot"
+                    android:textColor="#FF000000"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/info_mode"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <ScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="12dp">
+
+                <TextView
+                    android:id="@+id/date_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <io.github.solutions418.moonphase.MoonView
+                    android:id="@+id/moon"
+                    android:layout_width="match_parent"
+                    android:layout_height="250dp" />
+
+                <TextView
+                    android:id="@+id/orientation_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="#FF78909C"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/phase_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:textColor="@color/text_primary"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/illumination"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/moon"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/age"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:id="@+id/message_panel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/warning_bg"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/message"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#FF000000"
+                        android:textSize="14sp" />
+
+                    <Button
+                        android:id="@+id/message_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAllCaps="false" />
+                </LinearLayout>
+
+                <!-- rise and set -->
+                <LinearLayout style="@style/Card">
+
+                    <TextView style="@style/CardTitle" android:text="@string/card_rise_set" />
+
+                    <LinearLayout style="@style/Row">
+                        <TextView style="@style/RowLabel" android:text="@string/moonrise" android:textColor="@color/rise" />
+                        <TextView android:id="@+id/rise" style="@style/RowValue" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/Row">
+                        <TextView style="@style/RowLabel" android:text="@string/moonset" android:textColor="@color/set" />
+                        <TextView android:id="@+id/set" style="@style/RowValue" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/Row">
+                        <TextView style="@style/RowLabel" android:text="@string/highest" android:textColor="@color/moon" />
+                        <TextView android:id="@+id/transit" style="@style/RowValue" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/rise_set_note"
+                        style="@style/InfoText"
+                        android:layout_marginTop="4dp"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- position -->
+                <LinearLayout style="@style/Card">
+
+                    <TextView style="@style/CardTitle" android:text="@string/card_position" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView style="@style/BigLabel" android:text="@string/azimuth" />
+                            <TextView android:id="@+id/azimuth" style="@style/BigValue" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView style="@style/BigLabel" android:text="@string/elevation" />
+                            <TextView android:id="@+id/elevation" style="@style/BigValue" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <io.github.solutions418.moonphase.CompassView
+                        android:id="@+id/compass"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" />
+
+                    <TextView
+                        android:id="@+id/guidance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:textColor="@color/text_primary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        style="@style/InfoText"
+                        android:gravity="center"
+                        android:text="@string/compass_hint"
+                        android:textSize="12sp" />
+
+                    <io.github.solutions418.moonphase.AltitudeView
+                        android:id="@+id/altitude"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/warning"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/warning_bg"
+                        android:padding="10dp"
+                        android:textColor="#FF000000"
+                        android:textSize="14sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/compass_status"
+                        style="@style/InfoText"
+                        android:layout_marginTop="6dp"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/info_calibrate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/calibrate"
+                        android:textAllCaps="false" />
+                </LinearLayout>
+
+                <!-- phases -->
+                <LinearLayout style="@style/Card">
+
+                    <TextView style="@style/CardTitle" android:text="@string/card_phases" />
+
+                    <TextView
+                        android:id="@+id/phases"
+                        style="@style/InfoText"
+                        android:lineSpacingExtra="4dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <!-- details -->
+                <LinearLayout style="@style/Card">
+
+                    <TextView style="@style/CardTitle" android:text="@string/card_details" />
+
+                    <TextView android:id="@+id/distance" style="@style/InfoText" android:textSize="14sp" />
+                    <TextView android:id="@+id/location" style="@style/InfoText" android:layout_marginTop="2dp" android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <Button
+            android:id="@+id/camera_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/accent"
+            android:text="@string/camera_view"
+            android:textAllCaps="false"
+            android:textColor="#FF000000"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/calibration_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="24dp"
+        android:background="@drawable/card"
+        android:clickable="true"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/calibrate_title"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <io.github.solutions418.moonphase.Figure8View
+            android:id="@+id/figure8"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/calibrate_text"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/calibration_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/accent"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/calibration_done"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:text="@string/done"
+            android:textAllCaps="false" />
+    </LinearLayout>
+</FrameLayout>

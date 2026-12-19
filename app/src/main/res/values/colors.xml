@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#FF05080D</color>
+    <color name="panel">#A0101418</color>
+    <color name="card">#FF111821</color>
+    <color name="text_primary">#FFECEFF1</color>
+    <color name="text_secondary">#FFB0BEC5</color>
+    <color name="accent">#FFFFE082</color>
+    <color name="moon">#FFFFE9A8</color>
+    <color name="rise">#FF81C784</color>
+    <color name="set">#FFFFB74D</color>
+    <color name="warning">#E0FF8F00</color>
+    <color name="path_future">#FFFFE082</color>
+    <color name="path_past">#80B0BEC5</color>
+    <color name="icon_background">#FF0B1A33</color>
+</resources>

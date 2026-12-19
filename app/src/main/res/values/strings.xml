@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Moon Phase</string>
+    <string name="camera_view">Camera view</string>
+    <string name="back">Back</string>
+    <string name="calibrate">Calibrate</string>
+    <string name="nudge">Nudge</string>
+    <string name="snapshot">Snapshot</string>
+    <string name="reset">Reset</string>
+    <string name="done">Done</string>
+    <string name="allow">Allow</string>
+    <string name="open_settings">Settings</string>
+
+    <!-- phases -->
+    <string name="phase_new">New Moon</string>
+    <string name="phase_waxing_crescent">Waxing Crescent</string>
+    <string name="phase_first_quarter">First Quarter</string>
+    <string name="phase_waxing_gibbous">Waxing Gibbous</string>
+    <string name="phase_full">Full Moon</string>
+    <string name="phase_waning_gibbous">Waning Gibbous</string>
+    <string name="phase_last_quarter">Last Quarter</string>
+    <string name="phase_waning_crescent">Waning Crescent</string>
+    <string name="waxing">Waxing (growing)</string>
+    <string name="waning">Waning (shrinking)</string>
+    <string name="illumination">%1$s illuminated · %2$s</string>
+    <string name="age">Moon age %1$.1f days of %2$.1f</string>
+    <string name="orientation_sky">As it looks in your sky right now</string>
+    <string name="orientation_north">Shown as it looks when it\'s up (it\'s below the horizon now)</string>
+
+    <!-- rise / set -->
+    <string name="card_rise_set">Rise &amp; set today</string>
+    <string name="moonrise">Moonrise</string>
+    <string name="moonset">Moonset</string>
+    <string name="highest">Highest</string>
+    <string name="event_time_az">%1$s · %2$d° %3$s</string>
+    <string name="event_none_next">none today · next %1$s, %2$d° %3$s</string>
+    <string name="event_none">none today</string>
+    <string name="highest_line">%1$s · %2$d° up, %3$s</string>
+    <string name="highest_below">%1$s · stays below the horizon</string>
+    <string name="up_all_day">The Moon is up all day today.</string>
+    <string name="down_all_day">The Moon stays below the horizon all day today.</string>
+    <string name="times_in">Times in %1$s</string>
+    <string name="tomorrow">tomorrow %1$s</string>
+
+    <!-- position -->
+    <string name="card_position">Where to look now</string>
+    <string name="azimuth">Azimuth</string>
+    <string name="elevation">Elevation</string>
+    <string name="az_value">%1$d° %2$s</string>
+    <string name="el_up">%1$d° up</string>
+    <string name="el_down">%1$d° below</string>
+    <string name="below_horizon">below horizon</string>
+    <string name="turn_right">Turn %1$d° right</string>
+    <string name="turn_left">Turn %1$d° left</string>
+    <string name="turn_around">Turn around (%1$d°)</string>
+    <string name="straight_ahead">Straight ahead</string>
+    <string name="look_up">look %1$d° up</string>
+    <string name="look_horizon">look at the horizon</string>
+    <string name="look_below">it\'s %1$d° below the horizon</string>
+    <string name="guidance">%1$s, %2$s.</string>
+    <string name="guidance_rises">It rises %1$s.</string>
+    <string name="no_heading">Face %1$d° %2$s and %3$s.</string>
+    <string name="compass_hint">The marker at the top is where your phone points (its top edge when flat, its back when upright).</string>
+
+    <!-- phases list -->
+    <string name="card_phases">Next phases</string>
+    <string name="card_details">Details</string>
+    <string name="distance">Distance %1$s km (%2$s mi) · %3$s</string>
+    <string name="perigee_close">closer than average</string>
+    <string name="perigee_far">farther than average</string>
+    <string name="location_line">%1$s · ±%2$d m · Declination %3$s</string>
+    <string name="location_saved">%1$s (saved %2$s, waiting for GPS) · Declination %3$s</string>
+    <string name="waiting_location">Waiting for a GPS fix… The phase below is the same everywhere; rise, set and position need your location.</string>
+
+    <!-- camera overlay -->
+    <string name="moon_now">Moon now</string>
+    <string name="moon_below">Moon (below horizon)</string>
+    <string name="moon">Moon</string>
+    <string name="overlay_rise">Rise %1$s</string>
+    <string name="overlay_set">Set %1$s</string>
+    <string name="cam_moon_line">%1$s · %2$s · Az %3$d° %4$s, %5$s</string>
+    <string name="legend">Solid: next 12 hours · Faint: last 12 hours · Dots: each hour</string>
+    <string name="camera_heading">View: %1$d° %2$s true, %3$d° up · Compass %4$s</string>
+
+    <string name="accuracy_high">good</string>
+    <string name="accuracy_medium">fair</string>
+    <string name="accuracy_low">poor</string>
+    <string name="accuracy_unreliable">uncalibrated</string>
+    <string name="compass_warning">Compass accuracy is %1$s. Tap to calibrate.</string>
+    <string name="interference_warning">Magnetic interference (%1$d µT). Move away from metal, cars and magnets.</string>
+    <string name="no_orientation_sensor">This phone has no compass/orientation sensor, so the compass and camera view can\'t follow the phone.</string>
+
+    <string name="calibrate_title">Calibrate the compass</string>
+    <string name="calibrate_text">Hold the phone and trace a big figure-8 in the air a few times, twisting and tilting it as you go. Keep away from metal, cars, magnets and power lines.</string>
+    <string name="calibrate_status">Compass accuracy: %1$s</string>
+
+    <string name="nudge_hint">Drag to move the path, pinch to resize it. Tap the real Moon to put the computed Moon on it.</string>
+    <string name="nudge_values">Offset %1$s, %2$s · size %3$d%%</string>
+    <string name="right">%1$.1f° right</string>
+    <string name="left">%1$.1f° left</string>
+    <string name="up">%1$.1f° up</string>
+    <string name="down">%1$.1f° down</string>
+
+    <string name="perm_camera_denied">Camera access is off, so the path is drawn without the camera picture.</string>
+    <string name="perm_location_denied">Location access is off. Turn it on for moonrise, moonset and where to look.</string>
+    <string name="location_off">Location is turned off on this phone. Turn it on to get a GPS fix.</string>
+
+    <string name="no_camera">No back camera found.</string>
+    <string name="camera_error">Camera error (%1$d).</string>
+    <string name="camera_error_text">Camera error: %1$s</string>
+    <string name="saved">Saved to Pictures/MoonPhase</string>
+    <string name="save_failed">Couldn\'t save the snapshot: %1$s</string>
+    <string name="stamp_title">Moon Phase · %1$s</string>
+</resources>
