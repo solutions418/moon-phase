@@ -187,14 +187,38 @@
                 android:paddingEnd="12dp"
                 android:paddingBottom="12dp">
 
+                <!-- date line with the small info icon tucked at its end; the
+                     negative margins keep the icon from adding any height -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp">
+
                 <TextView
                     android:id="@+id/date_time"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginStart="30dp"
+                    android:layout_marginEnd="30dp"
                     android:gravity="center"
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
+
+                <ImageButton
+                    android:id="@+id/about"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center_vertical|end"
+                    android:layout_marginTop="-8dp"
+                    android:layout_marginEnd="-6dp"
+                    android:layout_marginBottom="-8dp"
+                    android:alpha="0.55"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/about"
+                    android:padding="7dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_info" />
+                </FrameLayout>
 
                 <io.github.solutions418.moonphase.MoonView
                     android:id="@+id/moon"

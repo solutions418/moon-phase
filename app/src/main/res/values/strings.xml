@@ -10,6 +10,9 @@
     <string name="done">Done</string>
     <string name="allow">Allow</string>
     <string name="open_settings">Settings</string>
+    <string name="about">About</string>
+    <string name="close">Close</string>
+    <string name="about_html"><![CDATA[Version %1$s<br><br>By <a href="https://github.com/solutions418">github.com/solutions418</a><br>Source: <a href="https://github.com/solutions418/moon-phase">github.com/solutions418/moon-phase</a>]]></string>
 
     <!-- phases -->
     <string name="phase_new">New Moon</string>

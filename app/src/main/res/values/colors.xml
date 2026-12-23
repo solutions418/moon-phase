@@ -13,4 +13,5 @@
     <color name="path_future">#FFFFE082</color>
     <color name="path_past">#80B0BEC5</color>
     <color name="icon_background">#FF0B1A33</color>
+    <color name="icon_border">#FFFF9500</color>
 </resources>
